@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-primary: #17264f;        /* Main brand color. navy and blue below both follow it. */
+  --color-primary-hover: #2b3f78;  /* A lighter step of it, only for hovered buttons */
+  --color-navy: var(--color-primary);  /* text and deep grounds */
+  --color-blue: var(--color-primary);  /* links and actions */
+  --color-gold: #e2ab3c;   /* Laurel: Apply and the next start date */
+  --color-mist: #f1f4fa;   /* Porcelain: quiet section ground */
+  --color-slate: #46516b;  /* Slate: secondary text */
+  --color-line: #cfd7e6;
+  --color-field: #7f8cab;  /* edges of form fields */
+  --color-alert: #b3261e;  /* form errors */
+  --color-haze: #c2cde2;   /* secondary text on navy */
+
+  --font-sans: var(--font-figtree), "Helvetica Neue", Arial, sans-serif;
+
+  --radius-card: 0.75rem;
+
+  --text-hero: clamp(2.625rem, 1.7rem + 3.7vw, 5rem);
+  --text-hero--line-height: 1.04;
+  --text-title: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --text-title--line-height: 1.12;
+  --text-sub: clamp(1.25rem, 1.2rem + 0.3vw, 1.5rem);
+  --text-sub--line-height: 1.25;
+}
+
+/* Registered so the browser can animate them (see .beam). */
+@property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --beam-fill { syntax: "<color>"; inherits: false; initial-value: #ffffff; }
+
+@layer base {
+  :root { --gutter: max(1.25rem, calc((100vw - 84rem) / 2)); }
+  @media (min-width: 48rem) { :root { --gutter: max(2.5rem, calc((100vw - 84rem) / 2)); } }
+
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+  body {
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+  .on-light :focus-visible { outline-color: var(--color-blue); }
+
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { padding-inline: var(--gutter); }
+  .band { padding-block: clamp(4rem, 2.5rem + 4.5vw, 7rem); }
+
+  .display { font-weight: 650; letter-spacing: -0.028em; }
+  .display-sm { font-weight: 620; letter-spacing: -0.015em; }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.32em;
+    text-decoration-color: var(--color-gold);
+    transition: text-underline-offset 160ms ease;
+  }
+  .link:hover { text-underline-offset: 0.18em; }
+
+  /* The header's Apply button: an outline with a light in the brand color that travels around it. */
+  .beam {
+    --beam-fill: var(--color-white);
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--beam-fill) 0 0) padding-box,
+      conic-gradient(from var(--beam-angle), var(--color-line) 0 40%, var(--color-primary) 75% 98%, var(--color-line) 100%) border-box;
+    color: var(--color-primary);
+    transition: --beam-fill 200ms ease, color 200ms ease;
+    animation: beam 3.2s linear infinite;
+  }
+  .beam:hover { --beam-fill: var(--color-primary); color: var(--color-white); }
+  @keyframes beam { to { --beam-angle: 360deg; } }
+  /* Its icon: the pen writes on the form, then the whole icon gives a small hop. */
+  .beam-icon { animation: beam-hop 3.2s ease-in-out infinite; }
+  .beam-pen { animation: beam-write 3.2s ease-in-out infinite; }
+  @keyframes beam-write {
+    0%, 48%, 100% { transform: none; }
+    8% { transform: translate(-4px, -2px); }
+    16% { transform: translate(0.5px, -3px); }
+    24% { transform: translate(-4px, 0); }
+    32% { transform: translate(0.5px, -1px); }
+    40% { transform: translate(-2px, 0.5px); }
+  }
+  @keyframes beam-hop {
+    0%, 54%, 86%, 100% { transform: none; }
+    64% { transform: translateY(-4px) rotate(-12deg); }
+    74% { transform: translateY(0) rotate(8deg); }
+    80% { transform: translateY(-1.5px) rotate(-4deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .beam, .beam-icon, .beam-pen { animation: none; } .beam { border-color: var(--color-primary); } }
+
+  /* From tablet width up, the menu and the banner together fill the screen, so nothing is cut off on a short laptop. */
+  .hero { min-height: 34rem; }
+  .hero-title { font-size: var(--text-hero); line-height: var(--text-hero--line-height); }
+  .hero-body { padding-block: 4rem 3rem; }
+  @media (min-width: 64rem) {
+    .hero { min-height: calc(100svh - 4.5rem); }
+    .hero-body { padding-block: 3.5rem 15rem; }
+  }
+  @media (min-width: 80rem) {
+    .hero { min-height: calc(100svh - 9.375rem); }
+    .hero-title { font-size: min(var(--text-hero), 10.5svh); }
+    .hero-body { padding-block: clamp(1.5rem, 9svh, 5rem) clamp(3rem, 40svh - 9.5rem, 13rem); }
+  }
+
+  /* Keeps white text readable on any frame of the banner film. */
+  .hero-shade {
+    background:
+      linear-gradient(to right, rgb(23 38 79 / 0.88) 0%, rgb(23 38 79 / 0.66) 36%, rgb(23 38 79 / 0.06) 78%),
+      linear-gradient(to top, rgb(23 38 79 / 0.94) 0%, rgb(23 38 79 / 0.85) 14rem, rgb(23 38 79 / 0) max(66%, 23rem));
+  }
+  @media (max-width: 47.99rem) { .hero-shade { background: rgb(23 38 79 / 0.68); } }
+  .door-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.92) 0%, rgb(23 38 79 / 0.6) 28%, rgb(23 38 79 / 0) 62%); }
+
+  /* Lets the map melt into the section instead of ending in a hard edge. */
+  .map-fade {
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 78%, transparent);
+    mask-composite: intersect;
+  }
+
+  .ask-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2317264f' stroke-width='2'%3E%3Cpath d='m4 7 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.1em;
+  }
+  .ask-select :is(option, optgroup) { color: var(--color-navy); }
+
+  /* Keeps the admissions contact details readable on the photo. */
+  .ask-shade { background: linear-gradient(to top, var(--color-navy) 0%, rgb(23 38 79 / 0.86) 34%, rgb(23 38 79 / 0) 64%); }
+  @media (min-width: 64rem) { .ask-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.96) 0%, rgb(23 38 79 / 0.9) 21rem, rgb(23 38 79 / 0) min(33rem, 100%)); } }
+
+  .map-label { fill: var(--color-navy); font: 600 15px var(--font-sans); paint-order: stroke; stroke: var(--color-mist); stroke-width: 5px; stroke-linejoin: round; }
+  .map-label-campus { font: 700 21px var(--font-sans); }
+  @media (max-width: 40rem) {
+    .map-label-campus { font-size: 38px; }
+  }
+
+
+  /* Program slider: closed panels sit side by side and the open one takes the room. */
+  .panel-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.92) 0%, rgb(23 38 79 / 0.8) 28%, rgb(23 38 79 / 0.42) 46%, rgb(23 38 79 / 0) 64%); }
+  .slider { scrollbar-width: none; }
+  .slider::-webkit-scrollbar { display: none; }
+  @media (min-width: 64rem) {
+    .panel { flex: 1 1 0; transition: flex-grow 520ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .panel[data-open="true"] { flex-grow: 4.8; }
+    .panel[data-open="false"] .panel-shade { background-color: rgb(23 38 79 / 0.22); }
+    .panel-body { width: 34rem; max-width: 42vw; opacity: 0; visibility: hidden; }
+    .panel[data-open="true"] .panel-body { opacity: 1; visibility: visible; transition: opacity 320ms ease 200ms; }
+  }
+
+  /* Campus life slider: one wide photo in the middle, its neighbours waiting on both sides. */
+  .campus-stage { --w: calc(100vw - 3.5rem); --h: min(24rem, 100vw); --gap: 0.75rem; }
+  @media (min-width: 48rem) { .campus-stage { --w: 80vw; --h: 26rem; --gap: 1.25rem; } }
+  @media (min-width: 64rem) { .campus-stage { --w: min(72vw, 70rem); --h: calc(var(--w) * 0.5); --gap: 1.75rem; } }
+  .campus-slide {
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - var(--w) / 2);
+    width: var(--w);
+    transform: translateX(calc(var(--p) * (100% + var(--gap))));
+    transition: transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 240ms ease;
+  }
+  .campus-slide:not([data-place="0"], [data-place="1"], [data-place="-1"]) { opacity: 0; pointer-events: none; }
+
+  /* Keeps the play label readable on any video photo. */
+  .video-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.86) 0%, rgb(23 38 79 / 0.5) 26%, rgb(23 38 79 / 0) 55%); }
+
+  /* News card: navy at the foot hides the headline printed on some of the photos. */
+  .news-shade { background: linear-gradient(to top, var(--color-navy) 0%, var(--color-navy) 26%, rgb(23 38 79 / 0) 52%); }
+
+  .news-more { grid-template-rows: 1fr; }
+  .news-more p:first-child { display: none; }
+  @media (hover: hover) and (min-width: 64rem) {
+    .news-more { grid-template-rows: 0fr; }
+    .news-more p:first-child { display: block; }
+    .group:hover .news-more, .group:focus-within .news-more { grid-template-rows: 1fr; }
+  }
+
+  /* The faint world map behind the footer. It stays wide on phones, so the shapes still read as a map. */
+  .footer-map { background-image: url("/world-map.svg"); background-repeat: no-repeat; background-position: 58% 50%; background-size: max(100%, 62rem) auto; }
+
+  .zoom img { transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .group:hover .zoom img { transform: scale(1.045); }
+
+
+  /* Phone menu: slides in from the right and back out, while the page behind it dims. */
+  dialog.menu, dialog.menu::backdrop { transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 280ms ease, overlay 280ms allow-discrete, display 280ms allow-discrete; }
+  dialog.menu { transform: translateX(100%); }
+  dialog.menu[open] { transform: none; }
+  dialog.menu::backdrop { background: rgb(23 38 79 / 0.6); opacity: 0; }
+  dialog.menu[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.menu[open] { transform: translateX(100%); }
+    dialog.menu[open]::backdrop { opacity: 0; }
+  }
+
+  /* Mega menu: the sheet resizes between menus while its contents cross-fade. */
+  .mega { transition: height 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .mega-body { animation: mega 220ms ease; }
+  @keyframes mega { from { opacity: 0; } }
+}
