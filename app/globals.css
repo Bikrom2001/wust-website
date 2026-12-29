@@ -5,6 +5,7 @@
   --color-white: #ffffff;
   --color-primary: #17264f;        /* Main brand color. navy and blue below both follow it. */
   --color-primary-hover: #2b3f78;  /* A lighter step of it, only for hovered buttons */
+  --color-primary-deep: #0b1534;   /* A darker step of it, for the solid Apply button on the banner */
   --color-navy: var(--color-primary);  /* text and deep grounds */
   --color-blue: var(--color-primary);  /* links and actions */
   --color-gold: #e2ab3c;   /* Laurel: Apply and the next start date */
@@ -29,7 +30,6 @@
 
 /* Registered so the browser can animate them (see .beam). */
 @property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@property --beam-fill { syntax: "<color>"; inherits: false; initial-value: #ffffff; }
 
 @layer base {
   :root { --gutter: max(1.25rem, calc((100vw - 84rem) / 2)); }
@@ -74,22 +74,31 @@
   }
   .link:hover { text-underline-offset: 0.18em; }
 
-  /* The header's Apply button: an outline with a light in the brand color that travels around it. */
+  /* The header's Apply button: an outline with a light in the brand color that travels around it.
+     The first background layer is the brand color that sweeps in on hover, as on .sweep below. */
   .beam {
-    --beam-fill: var(--color-white);
     border: 2px solid transparent;
     background:
-      linear-gradient(var(--beam-fill) 0 0) padding-box,
-      conic-gradient(from var(--beam-angle), var(--color-line) 0 40%, var(--color-primary) 75% 98%, var(--color-line) 100%) border-box;
+      linear-gradient(var(--color-primary) 0 0) 0 0 / 0% 100% no-repeat border-box,
+      linear-gradient(var(--color-white) 0 0) 0 0 / 100% 100% padding-box,
+      conic-gradient(from var(--beam-angle), var(--color-line) 0 40%, var(--color-primary) 75% 98%, var(--color-line) 100%) 0 0 / 100% 100% border-box;
     color: var(--color-primary);
-    transition: --beam-fill 200ms ease, color 200ms ease;
+    transition: background-size 380ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms ease;
     animation: beam 3.2s linear infinite;
   }
-  .beam:hover { --beam-fill: var(--color-primary); color: var(--color-white); }
+  @media (hover: hover) { .beam:hover { background-size: 100% 100%, 100% 100%, 100% 100%; color: var(--color-white); } }
+  .beam:focus-visible { background-size: 100% 100%, 100% 100%, 100% 100%; color: var(--color-white); }
   @keyframes beam { to { --beam-angle: 360deg; } }
   /* Its icon: the pen writes on the form, then the whole icon gives a small hop. */
   .beam-icon { animation: beam-hop 3.2s ease-in-out infinite; }
   .beam-pen { animation: beam-write 3.2s ease-in-out infinite; }
+  /* The same light as on the button's border runs clockwise around the form's edge. */
+  .beam-trace { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .beam-edge { opacity: 0.22; }
+    .beam-trace { display: inline; stroke-width: 2.1; stroke-dasharray: 42 58; animation: beam-trace 3.2s linear infinite; }
+  }
+  @keyframes beam-trace { to { stroke-dashoffset: 100; } }
   @keyframes beam-write {
     0%, 48%, 100% { transform: none; }
     8% { transform: translate(-4px, -2px); }
@@ -106,6 +115,69 @@
   }
   @media (prefers-reduced-motion: reduce) { .beam, .beam-icon, .beam-pen { animation: none; } .beam { border-color: var(--color-primary); } }
 
+  /* Header and banner buttons: a color sweeps in from the left on hover and the icon moves once.
+     The color is gold on the banner and navy in the header, set there with --sweep-color.
+     A banner arrow flies out and back in. Each header icon has its own move, named after the icon in NavIcon. */
+  .sweep {
+    background-image: linear-gradient(var(--sweep-color, var(--color-gold)) 0 0);
+    background-origin: border-box;
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 380ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms ease, border-color 200ms ease;
+  }
+  @media (hover: hover) { .sweep:hover { background-size: 100% 100%; } }
+  .sweep:focus-visible { background-size: 100% 100%; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.sweep, .beam):hover .sweep-icon { animation: var(--icon-move, sweep-fly 480ms) ease-in-out; }
+    .icon-search { --icon-move: icon-look 800ms; }
+    .icon-Populi { --icon-move: icon-jump 700ms; }
+    .icon-Canvas { --icon-move: icon-open 800ms; }
+    .icon-info { --icon-move: icon-ring 750ms; }
+    .icon-apply { --icon-move: icon-jump 700ms; }
+    .beam:hover .beam-pen { animation-duration: 1.4s; }
+  }
+  @keyframes icon-look {
+    20% { transform: translate(-4px, -2px) rotate(-14deg) scale(1.15); }
+    45% { transform: translate(3px, -4px) rotate(10deg) scale(1.2); }
+    70% { transform: translate(3px, 3px) rotate(6deg) scale(1.15); }
+  }
+  @keyframes icon-jump {
+    15% { transform: scale(1.12, 0.85); }
+    40% { transform: translateY(-7px) scale(1.05, 1.1); }
+    65% { transform: translateY(0) scale(1.1, 0.9); }
+    82% { transform: translateY(-2px); }
+  }
+  @keyframes icon-open {
+    30% { transform: scaleX(0.2); }
+    60% { transform: scale(1.25); }
+    80% { transform: scale(0.95); }
+  }
+  @keyframes icon-ring {
+    15% { transform: rotate(-16deg) scale(1.12); }
+    32% { transform: rotate(14deg) scale(1.15); }
+    50% { transform: rotate(-11deg) scale(1.12); }
+    68% { transform: rotate(8deg) scale(1.08); }
+    84% { transform: rotate(-4deg); }
+  }
+  @keyframes sweep-fly {
+    45% { transform: translate(9px, -9px); opacity: 0; }
+    46% { transform: translate(-9px, 9px); opacity: 0; }
+  }
+
+  /* Banner text: headline, paragraph and buttons sink away one after another, then rise back, every 8 seconds.
+     It stops with the film's pause button, and while someone is on a banner button so it can't slip away from them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero:has(video[data-playing]):not(:has(.hero-rise a:is(:hover, :focus-visible))) .hero-rise { animation: hero-rise 8s var(--rise-delay, -3s) infinite; }
+    .hero-rise:nth-child(2) { --rise-delay: -2.5s; }
+    .hero-rise:nth-child(3) { --rise-delay: -2s; }
+  }
+  @keyframes hero-rise {
+    0%, 80% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+    88.5% { transform: translateY(1.75rem); opacity: 0; }
+    90% { transform: translateY(1.75rem); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+    100% { transform: none; opacity: 1; }
+  }
+
   /* From tablet width up, the menu and the banner together fill the screen, so nothing is cut off on a short laptop. */
   .hero { min-height: 34rem; }
   .hero-title { font-size: var(--text-hero); line-height: var(--text-hero--line-height); }
@@ -120,13 +192,15 @@
     .hero-body { padding-block: clamp(1.5rem, 9svh, 5rem) clamp(3rem, 40svh - 9.5rem, 13rem); }
   }
 
-  /* Keeps white text readable on any frame of the banner film. */
+  /* Navy rises from the foot of the banner and thins out, so the film stays clear at the top.
+     A lighter layer on the left keeps the headline readable on bright scenes. */
   .hero-shade {
     background:
-      linear-gradient(to right, rgb(23 38 79 / 0.88) 0%, rgb(23 38 79 / 0.66) 36%, rgb(23 38 79 / 0.06) 78%),
-      linear-gradient(to top, rgb(23 38 79 / 0.94) 0%, rgb(23 38 79 / 0.85) 14rem, rgb(23 38 79 / 0) max(66%, 23rem));
+      linear-gradient(to right, rgb(23 38 79 / 0.55) 0%, rgb(23 38 79 / 0.42) 38%, rgb(23 38 79 / 0) 72%),
+      linear-gradient(to top, rgb(23 38 79 / 0.96) 0%, rgb(23 38 79 / 0.84) 12.5rem, rgb(23 38 79 / 0.42) 21rem, rgb(23 38 79 / 0.12) 100%);
   }
-  @media (max-width: 47.99rem) { .hero-shade { background: rgb(23 38 79 / 0.68); } }
+  @media (max-width: 47.99rem) { .hero-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.92) 0%, rgb(23 38 79 / 0.82) 45%, rgb(23 38 79 / 0.66) 72%, rgb(23 38 79 / 0.42) 100%); } }
+  .hero-body :is(h1, p) { text-shadow: 0 1px 18px rgb(23 38 79 / 0.55); }
   .door-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.92) 0%, rgb(23 38 79 / 0.6) 28%, rgb(23 38 79 / 0) 62%); }
 
   /* Lets the map melt into the section instead of ending in a hard edge. */

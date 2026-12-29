@@ -19,6 +19,7 @@ export default function BannerVideo() {
     <>
       <video
         ref={video}
+        data-playing={playing || undefined} // the banner text moves only while the film plays; see .hero-rise in app/globals.css
         muted
         loop
         playsInline

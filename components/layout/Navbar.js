@@ -27,8 +27,8 @@ function TopLinks({ label, items }) {
 
 function ActionLink({ href, icon, className, children }) {
   return (
-    <a href={href} className={`min-h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-line px-4 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] transition-colors hover:border-navy hover:bg-navy hover:text-white ${className}`}>
-      <NavIcon name={icon} className="size-5" />
+    <a href={href} className={`sweep [--sweep-color:var(--color-primary)] min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-line px-4 text-[0.8125rem] font-semibold uppercase tracking-[0.04em] hover:border-navy hover:text-white focus-visible:border-navy focus-visible:text-white ${className}`}>
+      <NavIcon name={icon} className={`sweep-icon icon-${icon} size-5`} />
       {children}
     </a>
   );
@@ -143,8 +143,8 @@ export default function Navbar() {
             <ActionLink href={links.search} icon="search" className="hidden xl:inline-flex">Search</ActionLink>
             {portals.map((l) => <ActionLink key={l.label} href={l.href} icon={l.label} className="hidden xl:inline-flex">{l.label}</ActionLink>)}
             <ActionLink href={links.requestInfo} icon="info" className="hidden md:inline-flex">Request More Info</ActionLink>
-            <a href={links.apply} className="beam inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm font-bold uppercase tracking-[0.04em] min-[23rem]:px-4.5 sm:px-5.5">
-              <NavIcon name="apply" className="beam-icon hidden size-5 sm:block" />
+            <a href={links.apply} className="beam inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg px-2.5 text-sm font-bold uppercase tracking-[0.04em] min-[23rem]:px-4.5 sm:px-5.5">
+              <NavIcon name="apply" className="beam-icon sweep-icon icon-apply hidden size-5 sm:block" />
               <span>Apply<span className="hidden sm:inline"> now</span></span>
             </a>
             <MobileMenu />

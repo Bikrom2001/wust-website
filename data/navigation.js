@@ -22,7 +22,7 @@ export const campuses = [
 
 /*
   Each menu holds two to four link groups and one feature. With four groups there is no room for the feature, so it is not shown.
-  `image` is a key from data/images.js.
+  `image` is a key from data/images.js. `icon` is a name from components/ui/NavIcon.js.
 */
 export const primaryNav = [
   {
@@ -31,27 +31,30 @@ export const primaryNav = [
     overview: { label: "University overview", href: w("about-wust") },
     groups: [
       {
-        title: "The university",
+        title: "About the university",
+        icon: "campus",
         items: [
-          { label: "History", href: w("school-history") },
+          { label: "History and development of WUST", href: w("school-history") },
           { label: "Accreditation and certification", href: links.accreditation },
           { label: "Partnerships", href: w("partnerships") },
           { label: "Contact information", href: w("contact-information") },
         ],
       },
       {
-        title: "People",
+        title: "Leadership",
+        icon: "people",
         items: [
-          { label: "Message from the Chairman", href: w("message-from-the-chairman") },
+          { label: "Message from the Chairman and Chancellor", href: w("message-from-the-chairman") },
           { label: "Message from the President", href: w("message-from-the-president") },
           { label: "Leadership and staff", href: w("leadership-and-staff") },
         ],
       },
       {
         title: "Community",
+        icon: "heart",
         items: [
-          { label: "Alumni association", href: w("iaa") },
-          { label: "Student government", href: w("sga") },
+          { label: "WUST Alumni Association", href: w("iaa") },
+          { label: "Student Government Associations (SGA)", href: w("sga") },
           { label: "WUST Foundation", href: "https://wustfoundation.org/" },
         ],
       },
@@ -65,6 +68,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Business",
+        icon: "briefcase",
         items: [
           { label: "BS in Business Administration", href: w("bsba") },
           { label: "Master of Business Administration", href: w("mba") },
@@ -73,6 +77,7 @@ export const primaryNav = [
       },
       {
         title: "Information Technology",
+        icon: "laptop",
         items: [
           { label: "BS in Information Technology", href: w("bsit") },
           { label: "MS in Information Technology", href: w("msit-ces") },
@@ -83,6 +88,7 @@ export const primaryNav = [
       },
       {
         title: "Your studies",
+        icon: "cap",
         items: [
           { label: "Undergraduate programs", href: w("undergraduate") },
           { label: "Graduate programs", href: w("graduate-program") },
@@ -94,6 +100,7 @@ export const primaryNav = [
       },
       {
         title: "People and policies",
+        icon: "shield",
         items: [
           { label: "Faculty", href: w("faculty-members") },
           { label: "Academic advisors", href: w("academic-advisors") },
@@ -112,6 +119,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Choose your route",
+        icon: "route",
         items: [
           { label: "U.S. applicants", note: "Citizens and residents", href: w("domestic-admission-requirements") },
           { label: "International applicants", note: "F-1 and other visas", href: w("international-admission") },
@@ -120,6 +128,7 @@ export const primaryNav = [
       },
       {
         title: "Programs and support",
+        icon: "chat",
         items: [
           { label: "J-1 visa program", href: w("j-1-visa-program-admission") },
           { label: "Global Campus", href: w("global-campus") },
@@ -139,6 +148,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Costs",
+        icon: "card",
         items: [
           { label: "Tuition and fees", href: links.tuition },
           { label: "Pay online", href: w("online-payment") },
@@ -147,6 +157,7 @@ export const primaryNav = [
       },
       {
         title: "Help with paying",
+        icon: "coin",
         items: [
           { label: "Federal financial aid", href: w("fafsa") },
           { label: "WUST tuition assistance", href: w("tuition-assistance") },
@@ -163,6 +174,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Study",
+        icon: "Canvas",
         items: [
           { label: "Student portal", href: w("student-portal") },
           { label: "Library and resources", href: links.library },
@@ -172,6 +184,7 @@ export const primaryNav = [
       },
       {
         title: "Support",
+        icon: "chat",
         items: [
           { label: "Career services", href: w("center-for-career-services") },
           { label: "Center for Student Success", href: w("css") },
@@ -181,6 +194,7 @@ export const primaryNav = [
       },
       {
         title: "Living here",
+        icon: "home",
         items: [
           { label: "Student associations", href: w("student-associations") },
           { label: "Housing information", href: w("housing-information") },
@@ -198,6 +212,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Before you arrive",
+        icon: "plane",
         items: [
           { label: "Admission requirements", href: w("international-admission") },
           { label: "J-1 visa program", href: w("j-1-visa-program-admission") },
@@ -207,6 +222,7 @@ export const primaryNav = [
       },
       {
         title: "Working in the U.S.",
+        icon: "briefcase",
         items: [
           { label: "On-campus employment", href: w("on-campus-employment") },
           { label: "CPT", note: "Curricular Practical Training", href: w("cpt") },
@@ -216,6 +232,7 @@ export const primaryNav = [
       },
       {
         title: "When things change",
+        icon: "cycle",
         items: [
           { label: "Severe economic hardship", href: w("severe-economic-hardship") },
           { label: "Special student relief", href: w("special-student-relief") },
@@ -231,6 +248,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Start here",
+        icon: "flag",
         items: [
           { label: "Military admissions and financial aid", href: w("military-admissions") },
           { label: "Military and Veteran Resource Center", href: w("mvrc") },
@@ -238,6 +256,7 @@ export const primaryNav = [
       },
       {
         title: "Benefits and credit",
+        icon: "medal",
         items: [
           { label: "VA education benefits", href: w("va-education-benefits") },
           { label: "Tuition assistance", href: w("military-tuition-assistance") },
@@ -254,6 +273,7 @@ export const primaryNav = [
     groups: [
       {
         title: "Read",
+        icon: "News",
         items: [
           { label: "News", href: links.news },
           { label: "Blog", href: w("blog") },
@@ -263,6 +283,7 @@ export const primaryNav = [
       },
       {
         title: "Attend",
+        icon: "Events",
         items: [
           { label: "Events", href: links.events },
           { label: "Conferences", href: w("conference") },
@@ -270,6 +291,7 @@ export const primaryNav = [
       },
       {
         title: "Stay informed",
+        icon: "bell",
         items: [
           { label: "Emergency announcements", href: w("emergency-announcement") },
           { label: "Academic calendar", href: links.calendar },
