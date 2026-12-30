@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
-import Schools from "@/components/sections/Schools";
+import Facts from "@/components/sections/Facts";
+import ProgramsDark from "@/components/sections/programs/ProgramsDark";
 import About from "@/components/sections/About";
 import Story from "@/components/sections/Story";
 import International from "@/components/sections/International";
@@ -19,7 +20,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Schools />
+      <Facts />
+      <ProgramsDark id="programs" />
       <About />
       <Story />
       <International />

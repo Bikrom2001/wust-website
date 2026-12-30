@@ -1,0 +1,83 @@
+/* Styles of the ten program section versions. Version 1 is on the homepage, so its styles are in app/globals.css. */
+@layer components {
+  /* Version 2: folders. */
+  .folder { display: flex; flex-direction: column; height: 100%; }
+  .folder-gold { --back: #c78f22; --front: var(--color-gold); color: var(--color-navy); }
+  .folder-navy { --back: var(--color-primary-deep); --front: var(--color-navy); color: var(--color-white); }
+  .folder-tab { position: relative; width: fit-content; padding: 0.4375rem 2rem 0.5rem 1.125rem; border-radius: 0.75rem 0 0 0; background: var(--back); font-weight: 700; line-height: 1.3; clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 100%, 0 100%); border-top-left-radius: 0.75rem; }
+  .folder-gold .folder-tab { color: var(--color-navy); }
+  .folder-back { position: relative; display: flex; flex-direction: column; flex-grow: 1; padding-top: 10.5rem; border-radius: 0 1rem 1rem 1rem; background: var(--back); box-shadow: 0 1.25rem 2rem -1.25rem rgb(23 38 79 / 0.55); }
+  .folder-print { position: absolute; inset: 0.875rem 0.875rem auto; height: 11.5rem; padding: 0.3125rem; border-radius: 0.375rem; background: var(--color-white); transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .folder-front { position: relative; isolation: isolate; overflow: hidden; flex-grow: 1; padding: 1.25rem 1.25rem 1.5rem; border-radius: 0.875rem 0.875rem 1rem 1rem; background: var(--front); box-shadow: 0 -0.5rem 1rem -0.5rem rgb(11 21 52 / 0.45); transform-origin: 50% 100%; transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @media (hover: hover) { .folder:hover .folder-print { transform: translateY(-2rem) rotate(-2deg); } .folder:hover .folder-front { transform: perspective(60rem) rotateX(-9deg); } }
+  .folder:focus-visible .folder-print { transform: translateY(-2rem) rotate(-2deg); }
+
+  /* Version 3: names and one photo. */
+  .index-row { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; padding: 0.75rem 0; transition: padding 300ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms; background: linear-gradient(var(--color-navy) 0 0) 0 0 / 0% 100% no-repeat; }
+  @media (width >= 64rem) {
+    .index-row { transition: padding 300ms cubic-bezier(0.2, 0.7, 0.2, 1), color 200ms, background-size 380ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .index-row[data-active] { padding-inline: 1.25rem; color: var(--color-white); background-size: 100% 100%; }
+    .index-row[data-active] > svg { color: var(--color-gold); }
+  }
+  .index-photo { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 450ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .index-photo[data-open] { opacity: 1; transform: none; }
+
+  /* Version 4: cards turned in space. */
+  .flow-ground { background: linear-gradient(to bottom, var(--color-mist), var(--color-white) 85%); }
+  .flow { position: relative; height: 21rem; perspective: 75rem; touch-action: pan-y; }
+  .flow-card { --w: min(17rem, 72vw); position: absolute; left: calc(50% - var(--w) / 2); top: 0.5rem; z-index: calc(10 - var(--far)); overflow: hidden; width: var(--w); height: 19.5rem; border-radius: 1rem; box-shadow: 0 1.75rem 2.5rem -1.5rem rgb(23 38 79 / 0.6); transform: translateX(calc(var(--off) * 62%)) translateZ(calc(var(--far) * -9rem)) rotateY(calc(var(--side) * -34deg)); transition: transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 400ms ease, visibility 0s; }
+  .flow-card[data-hidden] { opacity: 0; visibility: hidden; transition: transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease, visibility 0s 300ms; }
+  .flow-shade { background: var(--color-navy); opacity: calc(var(--far) * 0.28); transition: opacity 620ms ease; }
+  @media (width >= 48rem) { .flow { height: 25rem; } .flow-card { --w: 28.75rem; height: 23rem; transform: translateX(calc(var(--off) * 58%)) translateZ(calc(var(--far) * -10rem)) rotateY(calc(var(--side) * -36deg)); } }
+
+  /* Version 5: capsules. */
+  .capsule-photo { position: relative; display: block; overflow: hidden; height: 21rem; border-radius: 10rem; box-shadow: 0 0 0 4px var(--color-white), 0 0 0 6px var(--color-line); transition: box-shadow 250ms ease, translate 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .capsule-photo::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to top, rgb(23 38 79 / 0.65), rgb(23 38 79 / 0) 45%); }
+  .capsule-photo > :last-child { z-index: 3; }
+  .capsule-topics { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: 2rem 1.25rem 5rem; background: rgb(23 38 79 / 0.9); color: var(--color-white); font-weight: 600; line-height: 1.25; opacity: 0; transition: opacity 280ms ease; }
+  @media (width >= 80rem) { .capsule-photo { height: 25rem; } .capsule:nth-child(even) { padding-top: 3rem; } }
+  @media (hover: hover) { .capsule a:hover .capsule-photo { box-shadow: 0 0 0 4px var(--color-white), 0 0 0 8px var(--color-gold); translate: 0 -0.5rem; } .capsule a:hover .capsule-topics { opacity: 1; } }
+  .capsule a:focus-visible .capsule-topics { opacity: 1; }
+
+  /* Versions 6 and 9: cards that appear when the choice changes. */
+  .pop-in { animation: pop-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--order) * 40ms) both; }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(0.875rem) scale(0.985); } }
+
+  /* Version 7: three schools. */
+  .school-photo img { transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .group\/school:hover .school-photo img { transform: scale(1.045); }
+  .school-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.92), rgb(23 38 79 / 0.1) 85%); }
+
+  /* Version 8: a pile of cards. Each stops a little lower than the one before it. */
+  @media (width >= 64rem) and (height >= 40rem) { .stack-card { position: sticky; top: calc(8rem + var(--order) * 0.75rem); } }
+
+  /* Version 9: the sentence. A native select lies over the text it changes. */
+  .finder-ground { background: radial-gradient(circle at 100% 0, #2b3f78, #0000 55%), var(--color-navy); }
+  .finder-choice { position: relative; display: inline-block; }
+  .finder-choice select { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; font-size: 1.0625rem; }
+  .finder-choice option { color: var(--color-navy); background: var(--color-white); }
+  .finder-text { color: var(--color-gold); text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.16em; transition: color 200ms; }
+  .finder-choice:hover .finder-text { color: var(--color-white); }
+  .finder-choice:has(:focus-visible) { outline: 3px solid var(--color-gold); outline-offset: 6px; border-radius: 0.25rem; }
+
+  /* Version 10: uneven cards. */
+  .bento { display: grid; gap: 0.75rem; }
+  .bento-item { min-height: 11.5rem; }
+  .bento-item:first-child { min-height: 27rem; }
+  @media (width >= 40rem) { .bento { grid-template-columns: 1fr 1fr; } .bento-item:first-child { grid-column: 1 / -1; } .bento-item:last-child { grid-column: 1 / -1; } }
+  @media (width >= 80rem) {
+    .bento { gap: 1rem; grid-template: "mba mba bsba mscs" 14rem "mba mba stem mscs" 14rem "bsit msit data code" 16rem / 1fr 1fr 1fr 1fr; }
+    .bento-item, .bento-item:first-child, .bento-item:last-child { grid-area: var(--area); min-height: 0; }
+  }
+  .bento-shield { position: relative; display: grid; place-items: center; width: fit-content; padding: 1.75rem; }
+  .bento-shield::before, .bento-shield::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--color-gold); border-radius: 50%; opacity: 0.35; animation: shield-ring 3s ease-out infinite; }
+  .bento-shield::after { animation-delay: 1.5s; }
+  .net-dot { transform-box: fill-box; transform-origin: center; animation: net-dot 2.8s ease-in-out calc(var(--order) * 220ms) infinite; }
+  .code-line { animation: code-line 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--order) * 110ms) both; transform-box: fill-box; }
+  @media (hover: hover) { .group:hover .code-line { animation-name: code-again; } }
+  @keyframes shield-ring { from { transform: scale(0.72); opacity: 0.6; } to { transform: scale(1.2); opacity: 0; } }
+  @keyframes net-dot { 50% { transform: scale(1.25); } }
+  @keyframes code-line { from { transform: scaleX(0); } }
+  @keyframes code-again { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .pop-in, .net-dot, .code-line, .bento-shield::before, .bento-shield::after { animation: none !important; } }
+}

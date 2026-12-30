@@ -33,6 +33,16 @@ export const images = {
   mscs: { src: "/programs/mscs.jpg", alt: "A computer lab with threat-monitoring screens on the wall" },
   madsai: { src: "/programs/madsai.jpg", alt: "Two colleagues study charts on paper and on a laptop" },
   mase: { src: "/programs/mase.jpg", alt: "Two developers talk through code on a large screen" },
+  // Large program photos, in public/programs/hd. All but the first are from Unsplash and free for commercial use (unsplash.com/license).
+  // The code at the end of each line is the photo's page: unsplash.com/photos/<code>.
+  bsbaHd: { src: "/programs/hd/bsba-office.jpg", alt: "A smiling woman takes notes beside a laptop in an office" }, // bsba.jpg above, enlarged
+  mbaHd: { src: "/programs/hd/mba.jpg", alt: "Four business people in suits talk around an office table" }, // Cnsh9WwhVCw
+  stemMbaHd: { src: "/programs/hd/stem-mba.jpg", alt: "A man presents charts on a large screen to his colleagues" }, // rOvpex8XDeU
+  bsitHd: { src: "/programs/hd/bsit.jpg", alt: "A woman and a man work through code on a laptop in a computer room" }, // IgUR1iX0mqM
+  msitHd: { src: "/programs/hd/msit-server-room.jpg", alt: "An IT professional stands with folded arms beside a server room" }, // b6dfPNHa81w
+  mscsHd: { src: "/programs/hd/mscs-shield.jpg", alt: "A person at a laptop that shows a security shield over a world map" }, // AvSFPw5Tp68
+  madsaiHd: { src: "/programs/hd/madsai.jpg", alt: "A man works on a small robot in front of screens full of code" }, // mZ-vSMus7zM
+  maseHd: { src: "/programs/hd/mase.jpg", alt: "A software engineer reads code on two monitors" }, // 64YrPKiguAE
   aos: { src: "/programs/aos.jpg", alt: "A lab worker in protective clothing holds a blood sample over a microscope" },
   mac: { src: "/programs/mac.jpg", alt: "A trainee in blue scrubs has her blood pressure taken by a classmate" },
   mbcc: { src: "/programs/mbcc.jpg", alt: "A health care worker with a stethoscope types on a laptop" },

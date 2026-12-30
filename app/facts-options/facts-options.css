@@ -1,0 +1,140 @@
+/* Styles of versions 3 to 10. The chosen version's part moves to app/globals.css. */
+@layer components {
+  /* Version 3: prints on a line. */
+  .print { --tilt: -1.6deg; --drop: 0px; position: relative; margin-top: var(--drop); rotate: var(--tilt); transform-origin: 50% 0; animation: print-swing 1.5s ease-in-out both; }
+  .print:nth-child(2) { --tilt: 1.2deg; animation-delay: 90ms; }
+  .print:nth-child(3) { --tilt: -1deg; animation-delay: 180ms; }
+  .print:nth-child(4) { --tilt: 1.8deg; animation-delay: 270ms; }
+  [data-waiting] .print { animation: none; }
+  .print::before { content: ""; position: absolute; z-index: 1; left: calc(50% - 0.4375rem); top: -1rem; width: 0.875rem; height: 2.25rem; border-radius: 0.1875rem; background: linear-gradient(to right, #0000 45%, rgb(23 38 79 / 0.35) 45% 55%, #0000 55%), var(--color-gold); box-shadow: 0 2px 4px rgb(23 38 79 / 0.35); }
+  @media (hover: hover) { .print:hover { animation: print-sway 1.1s ease-in-out; z-index: 2; } }
+  @media (width < 64rem) { .print::after { content: ""; position: absolute; z-index: 0; inset: -0.125rem -3rem auto; border-top: 2px solid var(--color-navy); rotate: calc(var(--tilt) * -1); } }
+  @media (width >= 64rem) { .print { --drop: 1.125rem; } .print:nth-child(2), .print:nth-child(3) { --drop: 2.375rem; } }
+  @keyframes print-swing { 0% { transform: rotate(7deg); } 30% { transform: rotate(-4deg); } 55% { transform: rotate(2.2deg); } 78% { transform: rotate(-1deg); } 100% { transform: none; } }
+  @keyframes print-sway { 25% { transform: rotate(-2.4deg); } 55% { transform: rotate(1.6deg); } 80% { transform: rotate(-0.7deg); } }
+
+  /* Version 4: departure board. */
+  .flaps { display: inline-flex; gap: 0.06em; font-weight: 650; line-height: 1.24; perspective: 6em; }
+  .flaps > span { position: relative; width: 0.84em; height: 1.24em; text-align: center; white-space: pre; border-radius: 0.1em; background: linear-gradient(to bottom, #2b3f78 50%, #22325f 50%); transform-origin: 50% 50%; }
+  .flaps > span::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 1.5px; background: rgb(11 21 52 / 0.55); }
+  .board-row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--color-gold); scale: 1 0; transition: scale 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @media (hover: hover) { .board-row:hover { background: rgb(255 255 255 / 0.06); } .board-row:hover::before { scale: 1; } }
+  .board-shade { background: linear-gradient(to top, rgb(11 21 52 / 0.96) 7rem, rgb(11 21 52 / 0.75) 10rem, rgb(11 21 52 / 0) 15rem); }
+
+  /* Version 5: every fact drawn. */
+  .person { transform-origin: 0 0; animation: person-in 420ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--order) * 55ms) both; }
+  .day { animation: person-in 320ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--order) * 45ms) both; }
+  .dots-in { animation: dots-in 1.6s cubic-bezier(0.4, 0, 0.2, 1) 200ms both; }
+  .medal { transform-origin: 50% 0; animation: medal-swing 1.8s ease-in-out both; }
+  .medal + .medal { animation-delay: 160ms; }
+  .medal-ribbon { background: linear-gradient(to right, var(--color-gold) 0 22%, var(--color-white) 22% 34%, #2b3f78 34% 66%, var(--color-white) 66% 78%, var(--color-gold) 78%); }
+  [data-waiting] :is(.person, .day) { animation: none; opacity: 0; }
+  [data-waiting] :is(.dots-in, .medal) { animation: none; }
+  [data-waiting] .dots-in { clip-path: inset(0 100% 0 0); }
+  @media (hover: hover) {
+    .fact-drawn:hover .person { animation: person-hop 520ms ease-in-out calc(var(--order) * 30ms); }
+    .fact-drawn:hover .dots-in { animation-name: dots-again; }
+    .fact-drawn:hover .medal { animation: medal-sway 1.2s ease-in-out; }
+  }
+  @keyframes person-in { from { transform: scale(0); opacity: 0; } }
+  @keyframes person-hop { 40% { transform: translateY(-7px); } }
+  @keyframes dots-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes dots-again { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes medal-swing { 0% { transform: rotate(9deg); } 30% { transform: rotate(-6deg); } 55% { transform: rotate(3deg); } 78% { transform: rotate(-1.5deg); } 100% { transform: none; } }
+  @keyframes medal-sway { 25% { transform: rotate(-4deg); } 55% { transform: rotate(2.5deg); } 80% { transform: rotate(-1deg); } }
+  @media (prefers-reduced-motion: reduce) { .print, .person, .day, .dots-in, .medal { animation: none !important; } }
+
+  /* Version 6: slanted slices. */
+  .slice { --cut: 1.75rem; position: relative; isolation: isolate; clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .slice:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .slice:last-child { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .slice + .slice { margin-top: calc(var(--cut) * -1 + 0.5rem); }
+  .slice > a { min-height: 14.5rem; }
+  .slice-body { display: block; padding: 2.25rem var(--gutter); }
+  .slice:last-child .slice-body { padding-top: 3.25rem; }
+  .slice-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.95) 15%, rgb(23 38 79 / 0.62) 50%, rgb(23 38 79 / 0) 88%); }
+  @media (width >= 64rem) {
+    .slices { display: flex; height: 26rem; }
+    .slice { --cut: 5rem; --edge: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); display: flex; flex: 1 1 0; min-width: 0; align-items: flex-end; clip-path: var(--edge); transition: flex-grow 520ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .slice:first-child { flex-grow: 1.12; clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+    .slice:last-child { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
+    .slice + .slice { margin: 0 0 0 calc(var(--cut) * -1 + 0.625rem); }
+    .slice-body, .slice:last-child .slice-body { padding: 0 1rem 2rem 2.5rem; }
+    .slice:first-child .slice-body { padding-left: var(--gutter); }
+    .slice > a { min-height: 0; }
+  }
+  @media (width >= 80rem) and (hover: hover) { .slice:hover { flex-grow: 1.25; } }
+
+  /* Version 7: the seal. */
+  .seal-ring { animation: seal-turn 60s linear infinite; }
+  .seal-ring:hover { animation-play-state: paused; }
+  @keyframes seal-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .seal-ring { animation: none; } }
+
+  /* Version 8: one fact at a time. */
+  .story { overflow: hidden; border-radius: 1rem; background: var(--color-navy); color: var(--color-white); }
+  .story-panels { position: relative; display: grid; }
+  .story-panel { grid-area: 1 / 1; position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 23rem; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 600ms ease, visibility 0s 600ms; }
+  .story-panel[data-open] { opacity: 1; visibility: visible; transition: opacity 600ms ease; }
+  .story-text { padding: 1.5rem 1.25rem; }
+  .story-panel[data-open] .story-text > * { animation: story-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .story-panel[data-open] .story-text > :nth-child(2) { animation-delay: 80ms; }
+  .story-panel[data-open] .story-text > :nth-child(3) { animation-delay: 160ms; }
+  .story-panel[data-open] .story-photo img { animation: story-drift 7s ease-out both; }
+  .story-shade { background: linear-gradient(to top, var(--color-navy) 8%, rgb(23 38 79 / 0.78) 55%, rgb(23 38 79 / 0.1) 100%); }
+  .story-pause { position: absolute; right: 1rem; top: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; background: rgb(11 21 52 / 0.7); transition: background-color 200ms, color 200ms; }
+  .story-pause:hover { background: var(--color-gold); color: var(--color-navy); }
+  .story-tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 1rem 0.25rem 0.875rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; color: var(--color-haze); transition: background-color 200ms, color 200ms; }
+  .story-tab:focus-visible { outline-offset: -4px; }
+  .story-tab[aria-selected="true"] { background: var(--color-primary-deep); color: var(--color-white); }
+  .story-tab[aria-selected="true"] svg { color: var(--color-gold); }
+  .story-tab:hover { color: var(--color-white); background: var(--color-primary-deep); }
+  .story-bar { position: absolute; inset: 0 0 auto; height: 4px; background: rgb(255 255 255 / 0.2); }
+  .story-bar > span { display: block; height: 100%; background: var(--color-gold); transform-origin: 0 0; animation: story-fill 6s linear both; }
+  .story[data-waiting] .story-bar > span, .story[data-paused] .story-bar > span, .story:hover .story-bar > span, .story:has(:focus-visible) .story-bar > span { animation-play-state: paused; }
+  @media (width >= 48rem) {
+    .story-text { padding: 2rem 2.25rem 2.25rem; }
+    .story-panel { min-height: 25rem; }
+    .story-shade { background: linear-gradient(to right, rgb(23 38 79 / 0.94) 0%, rgb(23 38 79 / 0.78) 38%, rgb(23 38 79 / 0.05) 72%); }
+    .story-tab { flex-direction: row; gap: 0.75rem; padding: 1.25rem 1rem 1.125rem 2.25rem; font-size: 1.125rem; }
+  }
+  @media (width >= 48rem) and (width < 64rem) { .story-tab { padding-left: 1rem; font-size: 1rem; } }
+  @keyframes story-fill { from { transform: scaleX(0); } }
+  @keyframes story-rise { from { transform: translateY(1.25rem); opacity: 0; } }
+  @keyframes story-drift { from { transform: scale(1.07); } }
+  @media (prefers-reduced-motion: reduce) { .story-bar > span, .story-photo img, .story-text > * { animation: none !important; } }
+
+  /* Version 9: the Metro line. Below 80rem the line runs down the page. */
+  .metro { position: relative; overflow: hidden; border-radius: 1rem; background: var(--color-white); }
+  .metro-stops { position: relative; display: grid; gap: 1.75rem; padding: 1.5rem 1.25rem; }
+  .metro::before { content: ""; position: absolute; left: calc(1.25rem + 2.75rem - 0.375rem); top: 0; bottom: 0; width: 0.75rem; background: var(--color-gold); transform-origin: 0 0; animation: metro-down 1.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .metro-train-down { position: absolute; left: calc(1.25rem + 2.75rem - 0.6875rem); top: 0; width: 1.375rem; height: 3.5rem; border: 2px solid var(--color-white); border-radius: 0.5rem; background: linear-gradient(var(--color-white) 0 0) 50% 22% / 0.625rem 0.625rem no-repeat, linear-gradient(var(--color-white) 0 0) 50% 50% / 0.625rem 0.625rem no-repeat, linear-gradient(var(--color-gold) 0 0) 50% 82% / 0.625rem 0.5rem no-repeat, var(--color-navy); animation: metro-ride-down 8s linear 1.2s 3 both; }
+  .metro-sign { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; padding: 0.25rem 0.75rem 0.25rem 0.625rem; border-radius: 0.375rem; background: var(--color-navy); color: var(--color-white); font-weight: 700; line-height: 1.4; transition: background-color 200ms, color 200ms; }
+  .group:hover .metro-sign { background: var(--color-gold); color: var(--color-navy); }
+  .metro-line { stroke-dasharray: 1; animation: metro-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .metro-train { offset-path: path("M-60 142H300L356 198H624L680 142H930L986 198H1330"); offset-rotate: auto; animation: metro-ride 9s linear 1.2s 3 both; }
+  .metro[data-waiting] :is(.metro-line, .metro-train, .metro-train-down), .metro[data-waiting]::before { animation-play-state: paused; }
+  @media (width >= 40rem) { .metro::before { left: calc(1.25rem + 3.5rem - 0.375rem); } .metro-train-down { left: calc(1.25rem + 3.5rem - 0.6875rem); } }
+  @media (width >= 80rem) {
+    .metro { aspect-ratio: 1264 / 420; }
+    .metro::before { content: none; }
+    .metro-stops { position: static; display: block; padding: 0; }
+    .metro-stop { position: absolute; left: calc(var(--x) / 1264 * 100%); top: calc(var(--y) / 420 * 100% - 4.25rem); width: 17.5rem; margin-left: -8.75rem; }
+    .metro-sign { position: absolute; left: 50%; bottom: calc(100% + 0.625rem); translate: -50% 0; }
+  }
+  @keyframes metro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes metro-down { from { transform: scaleY(0); } }
+  @keyframes metro-ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes metro-ride-down { from { top: -4rem; } to { top: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .metro::before, .metro-line { animation: none; } .metro-train, .metro-train-down { display: none; } }
+
+  /* Version 10: photos inside the figures. Sized from the row's own width, so both always fit. */
+  .type-row { display: grid; gap: 1.25rem; container-type: inline-size; }
+  .type-figure { display: block; width: fit-content; padding: 0 0.04em 0.06em 0; font-size: 31cqw; font-weight: 900; line-height: 0.98; letter-spacing: -0.045em; color: transparent; background: linear-gradient(rgb(23 38 79 / 0.5) 0 0), var(--photo) 50% 45% / cover, var(--color-navy); background-clip: text; -webkit-background-clip: text; animation: type-pan 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .type-row[data-waiting] .type-figure { animation-play-state: paused; }
+  @media (width >= 48rem) { .type-row { grid-template-columns: auto 1fr; gap: 3.5cqw; } .type-figure { font-size: 19.3cqw; } }
+  @media (hover: hover) { .group:hover > .type-figure { animation: type-look 2.4s ease-in-out; } }
+  @keyframes type-pan { from { background-position: 0 0, 0% 0%; clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes type-look { 50% { background-position: 0 0, 100% 100%; } }
+  @media (prefers-reduced-motion: reduce) { .type-figure { animation: none !important; } }
+}
