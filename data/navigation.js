@@ -21,6 +21,8 @@ export const campuses = [
 ];
 
 /*
+  Links have the same names and order as the menus on wust.edu, read down each column. Keep them matching.
+  The TimelyCare address comes from wust.edu/css, because the menu on wust.edu gives it none.
   Each menu holds two to four link groups and one feature. With four groups there is no room for the feature, so it is not shown.
   `image` is a key from data/images.js. `icon` is a name from components/ui/NavIcon.js.
 */
@@ -31,31 +33,31 @@ export const primaryNav = [
     overview: { label: "University overview", href: w("about-wust") },
     groups: [
       {
-        title: "About the university",
-        icon: "campus",
-        items: [
-          { label: "History and development of WUST", href: w("school-history") },
-          { label: "Accreditation and certification", href: links.accreditation },
-          { label: "Partnerships", href: w("partnerships") },
-          { label: "Contact information", href: w("contact-information") },
-        ],
-      },
-      {
         title: "Leadership",
         icon: "people",
         items: [
-          { label: "Message from the Chairman and Chancellor", href: w("message-from-the-chairman") },
-          { label: "Message from the President", href: w("message-from-the-president") },
-          { label: "Leadership and staff", href: w("leadership-and-staff") },
+          { label: "Message From The Chairman & Chancellor", href: w("message-from-the-chairman") },
+          { label: "Message From The President", href: w("message-from-the-president") },
+          { label: "Leadership And Staff", href: w("leadership-and-staff") },
         ],
       },
       {
-        title: "Community",
-        icon: "heart",
+        title: "University and community",
+        icon: "campus",
         items: [
+          { label: "History & Development Of WUST", href: w("school-history") },
+          { label: "Accreditation And Certification", href: links.accreditation },
           { label: "WUST Alumni Association", href: w("iaa") },
           { label: "Student Government Associations (SGA)", href: w("sga") },
+        ],
+      },
+      {
+        title: "Partners and contact",
+        icon: "chat",
+        items: [
+          { label: "Partnerships", href: w("partnerships") },
           { label: "WUST Foundation", href: "https://wustfoundation.org/" },
+          { label: "Contact Information", href: w("contact-information") },
         ],
       },
     ],
@@ -65,9 +67,10 @@ export const primaryNav = [
     label: "Academics",
     summary: "Degrees in business, technology and health, taught in 10-week quarters.",
     overview: { label: "All academics", href: w("academics/menu") },
+    // The degrees are our addition. The last two groups are the Academics menu on wust.edu.
     groups: [
       {
-        title: "Business",
+        title: "Business degrees",
         icon: "briefcase",
         items: [
           { label: "BS in Business Administration", href: w("bsba") },
@@ -87,26 +90,26 @@ export const primaryNav = [
         ],
       },
       {
-        title: "Your studies",
+        title: "Programs and faculty",
         icon: "cap",
         items: [
-          { label: "Undergraduate programs", href: w("undergraduate") },
-          { label: "Graduate programs", href: w("graduate-program") },
-          { label: "School of Health Sciences", href: w("shs") },
-          { label: "Academic calendar", href: links.calendar },
-          { label: "Catalog", href: w("school-catalog") },
-          { label: "Research", href: "https://research.wust.edu/" },
+          { label: "Graduate Programs", href: w("graduate-program") },
+          { label: "Undergraduate Programs", href: w("undergraduate") },
+          { label: "School Of Health Sciences", href: w("shs") },
+          { label: "WUST Catalog", href: w("school-catalog") },
+          { label: "Faculty Members", href: w("faculty-members") },
+          { label: "Academic Advisors", href: w("academic-advisors") },
         ],
       },
       {
-        title: "People and policies",
+        title: "Research and policies",
         icon: "shield",
         items: [
-          { label: "Faculty", href: w("faculty-members") },
-          { label: "Academic advisors", href: w("academic-advisors") },
+          { label: "Academic Calendar", href: links.calendar },
+          { label: "Research Works At WUST", href: "https://research.wust.edu/" },
           { label: "NC-SARA", href: w("ncsara") },
-          { label: "Privacy of student records", href: w("privacy-of-student-records") },
-          { label: "Student identity verification", href: w("asivp") },
+          { label: "Privacy Of Student Records", href: w("privacy-of-student-records") },
+          { label: "Authentication & Student Identity Verification Policy", href: w("asivp") },
         ],
       },
     ],
@@ -118,24 +121,22 @@ export const primaryNav = [
     overview: { label: "All admissions", href: w("admissions/menu") },
     groups: [
       {
-        title: "Choose your route",
+        title: "Admission requirements",
         icon: "route",
         items: [
-          { label: "U.S. applicants", note: "Citizens and residents", href: w("domestic-admission-requirements") },
-          { label: "International applicants", note: "F-1 and other visas", href: w("international-admission") },
-          { label: "Transfer students", note: "Bring your earlier credits", href: w("transfer-credits-and-course-matching") },
+          { label: "Domestic Admission Requirements", note: "Citizens and residents", href: w("domestic-admission-requirements") },
+          { label: "International Admission Requirements", note: "F-1 and other visas", href: w("international-admission") },
+          { label: "Transfer-In Students", note: "Bring your earlier credits", href: w("transfer-credits-and-course-matching") },
         ],
       },
       {
         title: "Programs and support",
         icon: "chat",
         items: [
-          { label: "J-1 visa program", href: w("j-1-visa-program-admission") },
+          { label: "J-1 Visa Program Admission", href: w("j-1-visa-program-admission") },
           { label: "Global Campus", href: w("global-campus") },
-          { label: "ESL pathway partner", href: w("esl-pathway-partner") },
-          { label: "Admissions questions", href: w("frequently-asked-questions") },
-          { label: "Request information", href: links.requestInfo },
-          { label: "Schedule a visit", href: links.visit },
+          { label: "Frequently Asked Questions", href: w("frequently-asked-questions") },
+          { label: "ESL Pathway Partner", href: w("esl-pathway-partner") },
         ],
       },
     ],
@@ -147,21 +148,20 @@ export const primaryNav = [
     overview: { label: "All tuition and aid", href: w("tuition-&-financial-aid/menu") },
     groups: [
       {
-        title: "Costs",
+        title: "Costs and refunds",
         icon: "card",
         items: [
-          { label: "Tuition and fees", href: links.tuition },
-          { label: "Pay online", href: w("online-payment") },
-          { label: "Cancellation and refund policy", href: w("cancellation-tuition-refund-policy") },
+          { label: "Tuition & Fees", href: links.tuition },
+          { label: "Cancellation & Tuition Refund Policy", href: w("cancellation-tuition-refund-policy") },
         ],
       },
       {
-        title: "Help with paying",
+        title: "Aid and payment",
         icon: "coin",
         items: [
-          { label: "Federal financial aid", href: w("fafsa") },
-          { label: "WUST tuition assistance", href: w("tuition-assistance") },
-          { label: "VA education benefits", href: w("va-education-benefits") },
+          { label: "WUST Tuition Assistance", href: w("tuition-assistance") },
+          { label: "Federal Financial Aid", href: w("fafsa") },
+          { label: "Payment", href: w("online-payment") },
         ],
       },
     ],
@@ -173,33 +173,33 @@ export const primaryNav = [
     overview: { label: "All student resources", href: w("current-students/menu") },
     groups: [
       {
-        title: "Study",
+        title: "Study and career",
         icon: "Canvas",
         items: [
-          { label: "Student portal", href: w("student-portal") },
-          { label: "Library and resources", href: links.library },
+          { label: "Student Portal", href: w("student-portal") },
+          { label: "Center For Career Services (CCS)", href: w("center-for-career-services") },
+          { label: "Center For Student Success (CSS)", href: w("css") },
           { label: "Writing Lab", href: w("writing-lab") },
-          { label: "SOC Lab", href: "https://soclab.wust.edu" },
         ],
       },
       {
-        title: "Support",
-        icon: "chat",
+        title: "Campus resources",
+        icon: "campus",
         items: [
-          { label: "Career services", href: w("center-for-career-services") },
-          { label: "Center for Student Success", href: w("css") },
-          { label: "Student services", href: w("student-services") },
-          { label: "IT helpdesk", href: links.helpdesk },
+          { label: "Student Associations", href: w("student-associations") },
+          { label: "SOC Lab", href: "https://soclab.wust.edu" },
+          { label: "Student Services", href: w("student-services") },
+          { label: "Library And Resources", href: links.library },
         ],
       },
       {
-        title: "Living here",
+        title: "Health and living",
         icon: "home",
         items: [
-          { label: "Student associations", href: w("student-associations") },
-          { label: "Housing information", href: w("housing-information") },
-          { label: "Campus safety", href: w("college-safety-information") },
-          { label: "Health insurance", href: "https://www.internationalstudentinsurance.com/school_requirements/7002/IGlobal_University.html" },
+          { label: "TimelyCare", href: "https://www.timelycare.com/wust" },
+          { label: "Housing Information", href: w("housing-information") },
+          { label: "College Safety Information", href: w("college-safety-information") },
+          { label: "Health Insurance", href: "https://www.internationalstudentinsurance.com/school_requirements/7002/IGlobal_University.html" },
         ],
       },
     ],
@@ -211,31 +211,22 @@ export const primaryNav = [
     overview: { label: "International students", href: w("iso") },
     groups: [
       {
-        title: "Before you arrive",
-        icon: "plane",
-        items: [
-          { label: "Admission requirements", href: w("international-admission") },
-          { label: "J-1 visa program", href: w("j-1-visa-program-admission") },
-          { label: "English as a second language", href: w("esl") },
-          { label: "Housing information", href: w("housing-information") },
-        ],
-      },
-      {
-        title: "Working in the U.S.",
+        title: "Work and training",
         icon: "briefcase",
         items: [
-          { label: "On-campus employment", href: w("on-campus-employment") },
-          { label: "CPT", note: "Curricular Practical Training", href: w("cpt") },
-          { label: "OPT", note: "Optional Practical Training", href: w("opt") },
-          { label: "STEM OPT extension", href: w("stem-opt") },
+          { label: "On-Campus Employment", href: w("on-campus-employment") },
+          { label: "Curricular Practical Training (CPT)", href: w("cpt") },
+          { label: "Optional Practical Training (OPT)", href: w("opt") },
+          { label: "Severe Economic Hardship", href: w("severe-economic-hardship") },
         ],
       },
       {
-        title: "When things change",
-        icon: "cycle",
+        title: "Extension and support",
+        icon: "chat",
         items: [
-          { label: "Severe economic hardship", href: w("severe-economic-hardship") },
-          { label: "Special student relief", href: w("special-student-relief") },
+          { label: "Optional Practical Training Extension (STEM OPT)", href: w("stem-opt") },
+          { label: "Special Student Relief", href: w("special-student-relief") },
+          { label: "English As A Second Language (ESL)", href: w("esl") },
         ],
       },
     ],
@@ -247,20 +238,20 @@ export const primaryNav = [
     overview: { label: "Military Resource Center", href: w("military-resource-center/menu") },
     groups: [
       {
-        title: "Start here",
+        title: "Admissions and resources",
         icon: "flag",
         items: [
-          { label: "Military admissions and financial aid", href: w("military-admissions") },
-          { label: "Military and Veteran Resource Center", href: w("mvrc") },
+          { label: "Military Admissions And Financial Aid", href: w("military-admissions") },
+          { label: "Military And Veteran Resource Center", href: w("mvrc") },
         ],
       },
       {
         title: "Benefits and credit",
         icon: "medal",
         items: [
-          { label: "VA education benefits", href: w("va-education-benefits") },
-          { label: "Tuition assistance", href: w("military-tuition-assistance") },
-          { label: "Military transfer credit", href: w("military-transfer-credit") },
+          { label: "Tuition Assistance", href: w("military-tuition-assistance") },
+          { label: "VA Education Benefits", href: w("va-education-benefits") },
+          { label: "Military Transfer Credit", href: w("military-transfer-credit") },
         ],
       },
     ],
@@ -272,29 +263,22 @@ export const primaryNav = [
     overview: { label: "All news and media", href: w("news-media/menu") },
     groups: [
       {
-        title: "Read",
+        title: "News and events",
         icon: "News",
         items: [
           { label: "News", href: links.news },
-          { label: "Blog", href: w("blog") },
-          { label: "Press releases", href: w("press-releases") },
-          { label: "Newsletter", href: w("newsletter") },
+          { label: "Event", href: links.events },
+          { label: "Conference", href: w("conference") },
         ],
       },
       {
-        title: "Attend",
-        icon: "Events",
-        items: [
-          { label: "Events", href: links.events },
-          { label: "Conferences", href: w("conference") },
-        ],
-      },
-      {
-        title: "Stay informed",
+        title: "Publications and alerts",
         icon: "bell",
         items: [
-          { label: "Emergency announcements", href: w("emergency-announcement") },
-          { label: "Academic calendar", href: links.calendar },
+          { label: "Blog", href: w("blog") },
+          { label: "Press Releases", href: w("press-releases") },
+          { label: "Newsletter", href: w("newsletter") },
+          { label: "Emergency Announcement", href: w("emergency-announcement") },
         ],
       },
     ],
