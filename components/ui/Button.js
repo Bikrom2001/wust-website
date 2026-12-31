@@ -7,6 +7,10 @@ const tones = {
   clear: "transition-colors duration-150 border-2 border-white text-white hover:bg-white hover:text-navy",
   // For dark photos and film. Gold sweeps across on hover; see .sweep in app/globals.css.
   brand: "sweep border border-transparent bg-primary-deep text-white hover:text-navy focus-visible:text-navy",
+  // Gold on a white card. Navy sweeps across on hover.
+  goldSweep: "sweep [--sweep-color:var(--color-navy)] bg-gold text-navy hover:text-white focus-visible:text-white",
+  // An outline on a light ground. Gold sweeps across on hover.
+  brandLine: "sweep border-2 border-navy text-navy hover:border-gold focus-visible:border-gold",
   brandClear: "sweep border border-white/55 text-white hover:border-gold hover:text-navy focus-visible:border-gold focus-visible:text-navy",
 };
 

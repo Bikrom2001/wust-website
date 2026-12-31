@@ -26,6 +26,7 @@ const icons = {
   flag: <path d="M5.500 21V4M5.500 5c4-2 7 2 13 0v9c-6 2-9-2-13 0" />,
   medal: <><circle cx="12" cy="9" r="5.500" /><path d="m8.500 13.500-1.500 7 5-2.500 5 2.500-1.500-7M12 6.750l.7 1.450 1.550.2-1.150 1.100.3 1.600-1.400-.75-1.400.75.3-1.600-1.150-1.100 1.550-.2Z" /></>,
   bell: <path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15L6 16.500ZM10 20.500h4" />,
+  globe: <><circle cx="12" cy="12" r="8.500" /><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17" /></>,
   arrow: <path d="M6 18 18 6M8.5 6H18v9.5" />,
   // `beam-pen` makes the pen write, `beam-trace` is the light that travels along the faint `beam-edge`. See .beam in app/globals.css.
   apply: <><path className="beam-edge" d="M18.5 9V5.5a2 2 0 0 0-2-2h-10a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" /><path className="beam-trace" pathLength="100" d="M18.5 9V5.5a2 2 0 0 0-2-2h-10a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2H10" /><path d="M8 8h7M8 12h4" /><path className="beam-pen" d="m13.25 20.75.7-3.2 5.3-5.3a1.75 1.75 0 0 1 2.5 2.5l-5.3 5.3-3.2.7Z" /></>,

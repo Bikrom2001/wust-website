@@ -17,7 +17,7 @@ const about = {
 };
 
 /** Which part of each large photo stays in view on a card. The photos are in data/images.js, named after the program with "Hd" added. */
-const focus = { BSBA: "42% 40%", MBA: "75% 50%", "STEM-MBA": "100% 50%", BSIT: "60% 50%", MSIT: "90% 50%", MSCS: "45% 50%", MADSAI: "35% 50%", MASE: "90% 50%" };
+const focus = { BSBA: "42% 40%", MBA: "75% 50%", "STEM-MBA": "100% 50%", BSIT: "60% 50%", MSIT: "78% 50%", MSCS: "45% 50%", MADSAI: "35% 50%", MASE: "90% 50%" };
 
 /** Photo cards on a dark ground, with a line that shows how far along the list is. Inside, a card looks like an open panel on the homepage. */
 export default function ProgramsDark({ id }) {

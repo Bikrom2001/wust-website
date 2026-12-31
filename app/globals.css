@@ -256,6 +256,65 @@
   }
   .campus-slide:not([data-place="0"], [data-place="1"], [data-place="-1"]) { opacity: 0; pointer-events: none; }
 
+  /* Campus life: rings of light on a dark ground, behind a row of photos that curves around the viewer.
+     The photos stand on the inside of a circle, 15 degrees apart. --a is a photo's angle, set in CampusCurve.js. */
+  .curve-ground { position: relative; isolation: isolate; background: var(--color-primary-deep); }
+  /* The largest ring is as tall as the section, so its foot shows behind the line under the story card. */
+  .curve-ground::before {
+    content: ""; position: absolute; z-index: -1; inset-block: 1.5rem; left: 50%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+    background:
+      radial-gradient(closest-side, rgb(194 205 226 / 0.6), rgb(140 164 226 / 0.14) 34%, transparent 34.2%),
+      radial-gradient(closest-side, rgb(76 104 184 / 0.26), rgb(76 104 184 / 0.34) 55%, transparent 55.2%),
+      radial-gradient(closest-side, rgb(76 104 184 / 0.18), rgb(76 104 184 / 0.28) 77%, transparent 77.2%),
+      radial-gradient(closest-side, rgb(76 104 184 / 0.12) 50%, rgb(76 104 184 / 0.42) 99.8%, transparent);
+  }
+  .curve {
+    --w: clamp(9.5rem, 17vw, 24rem);
+    --h: calc(var(--w) * 1.46);
+    --r: calc((var(--w) + clamp(0.5rem, 1vw, 1.25rem)) * 3.83);
+    position: relative; height: calc(var(--h) * 1.46); perspective: calc(var(--r) * 0.7); overflow: hidden;
+    cursor: grab; touch-action: pan-y; user-select: none;
+  }
+  .curve[data-held] { cursor: grabbing; }
+  .curve-photo {
+    position: absolute; left: calc(50% - var(--w) / 2); top: calc(50% - var(--h) / 2); width: var(--w); height: var(--h);
+    overflow: hidden; border-radius: 1.125rem; backface-visibility: hidden; pointer-events: none;
+    transform: translateZ(var(--r)) rotateY(calc(var(--a) * -1deg)) translateZ(calc(var(--r) * -1));
+  }
+
+  /* Global at WUST: the Earth comes in from the left and is cut by the section, with glass cards over it. */
+  .global-ground { background: #e6ebf5; }
+  .globe {
+    --size: min(134vw, 36rem);
+    position: absolute; top: 50%; left: 42%; width: var(--size); aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; background: url("/global/earth.webp") center / 100% 100%; cursor: grab; touch-action: pan-y; user-select: none;
+  }
+  .globe[data-ready] { background: none; }
+  .globe[data-held] { cursor: grabbing; }
+  /* On a wide screen its right side stops just before the text. 100% is half of the window. */
+  @media (min-width: 64rem) { .globe { --size: max(55vw, 48rem); left: calc(97% - var(--size) / 2); } }
+  .globe-pin { position: absolute; width: 0; height: 0; pointer-events: none; }
+  .globe-pin::before {
+    content: ""; position: absolute; inset: -0.5rem; border: 3px solid var(--color-white); border-radius: 50%; background: var(--color-gold);
+    box-shadow: 0 0 0 0.375rem rgb(226 171 60 / 0.35), 0 2px 8px rgb(11 21 52 / 0.5);
+  }
+  .globe-label {
+    position: absolute; left: 1.125rem; top: 0; display: grid; transform: translateY(-50%); white-space: nowrap; color: var(--color-white);
+    font-size: 0.875rem; line-height: 1.25; text-shadow: 0 1px 3px rgb(11 21 52 / 0.95), 0 0 12px rgb(11 21 52 / 0.8);
+  }
+  .globe-label b { font-size: 1.0625rem; font-weight: 700; }
+  .global-stat {
+    display: flex; width: fit-content; align-items: center; gap: 0.75rem; padding: 0.875rem 1.5rem 0.875rem 1.125rem; color: var(--color-navy);
+    border: 1px solid rgb(255 255 255 / 0.75); border-radius: 0.875rem; background: rgb(241 244 250 / 0.84); backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px rgb(11 21 52 / 0.28);
+  }
+  .flag-chip {
+    display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.5rem; padding-inline: 0.625rem 0.9375rem; border: 1px solid var(--color-line);
+    border-radius: 99rem; background: var(--color-white); font-weight: 600; cursor: pointer; transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  .flag-chip:hover { border-color: var(--color-navy); }
+  .flag-chip[aria-pressed="true"] { border-color: var(--color-navy); background: var(--color-navy); color: var(--color-white); }
+
   /* Keeps the play label readable on any video photo. */
   .video-shade { background: linear-gradient(to top, rgb(23 38 79 / 0.86) 0%, rgb(23 38 79 / 0.5) 26%, rgb(23 38 79 / 0) 55%); }
 

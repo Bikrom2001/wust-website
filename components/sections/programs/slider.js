@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Previous and next buttons. */
-export function Arrows({ move, dark = false, className = "" }) {
+/** Previous and next buttons. `labels` are their names for screen readers. */
+export function Arrows({ move, dark = false, labels = ["Previous programs", "More programs"], className = "" }) {
   const look = dark ? "border-white/40 text-white hover:border-gold hover:bg-gold hover:text-navy" : "border-line bg-white text-navy hover:border-navy hover:bg-navy hover:text-white";
   return (
     <div className={`flex shrink-0 gap-2 ${className}`}>
       {[-1, 1].map((step) => (
-        <button key={step} type="button" onClick={() => move(step)} aria-label={step < 0 ? "Previous programs" : "More programs"} className={`grid size-12 place-items-center rounded-lg border transition-colors ${look}`}>
+        <button key={step} type="button" onClick={() => move(step)} aria-label={step < 0 ? labels[0] : labels[1]} className={`grid size-12 place-items-center rounded-lg border transition-colors ${look}`}>
           <svg viewBox="0 0 20 20" aria-hidden="true" className={`size-5 ${step < 0 ? "rotate-180" : ""}`}><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.25" /></svg>
         </button>
       ))}

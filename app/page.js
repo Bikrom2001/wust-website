@@ -3,8 +3,9 @@ import Facts from "@/components/sections/Facts";
 import ProgramsDark from "@/components/sections/programs/ProgramsDark";
 import About from "@/components/sections/About";
 import Story from "@/components/sections/Story";
+import GlobalCampus from "@/components/sections/GlobalCampus";
 import International from "@/components/sections/International";
-import CampusLife from "@/components/sections/CampusLife";
+import CampusCurve from "@/components/sections/CampusCurve";
 import Admissions from "@/components/sections/Admissions";
 import News from "@/components/sections/News";
 import UpcomingEvents from "@/components/sections/UpcomingEvents";
@@ -24,8 +25,9 @@ export default function HomePage() {
       <ProgramsDark id="programs" />
       <About />
       <Story />
+      <GlobalCampus />
       <International />
-      <CampusLife />
+      <CampusCurve />
       <Admissions />
       <News />
       <UpcomingEvents />

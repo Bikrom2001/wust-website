@@ -1,6 +1,6 @@
 import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
-import { about, arches, leaders } from "@/data/about";
+import { about, arches } from "@/data/about";
 
 const tones = { blue: "bg-blue text-white", gold: "bg-gold text-navy" };
 
@@ -48,14 +48,8 @@ export default function About() {
         </ul>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-x-14 gap-y-4 border-t-4 border-navy pt-7">
-        {leaders.map((l) => (
-          <a key={l.name} href={l.href} className="group block leading-snug">
-            <span className="block font-semibold underline decoration-gold decoration-2 underline-offset-4 group-hover:text-blue">{l.name}</span>
-            <span className="mt-1 block text-[0.9375rem] text-slate">{l.role}<span className="sr-only">, read the message</span></span>
-          </a>
-        ))}
-      </div>
+      {/* The floor line. */}
+      <div aria-hidden="true" className="border-t-4 border-navy" />
     </section>
   );
 }

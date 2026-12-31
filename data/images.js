@@ -18,6 +18,16 @@ export const images = {
   ijcaci: { src: `${media}/uploads/news/17852604231742.webp`, width: 1200, height: 630, alt: "Conference guests and WUST leaders present a certificate at IJCACI 2026" },
   green: { src: `${media}/uploads/news/1792094529728.webp`, width: 1200, height: 630, alt: "The WUST building in Alexandria among green trees" },
   greece: { src: `${media}/uploads/news/17966676373778.webp`, width: 1200, height: 630, alt: "A WUST professor leans over a computer to help a group of young students" },
+  // Campus life photos from WUST, in public/campus.
+  gisGala: { src: "/campus/gis-gala-hd.jpg", alt: "Students, faculty and guests stand together at the WUST GIS Gala 2026" },
+  fullHall: { src: "/campus/full-hall.jpg", alt: "Students fill a hall at WUST, smiling and waving, with blue and gold balloons behind them" },
+  computerLab: { src: "/campus/computer-lab.jpg", alt: "Students take computers apart around tables with red toolboxes in a WUST lab" },
+  campusBuilding: { src: "/campus/building.jpg", alt: "The white WUST building in Alexandria, with the university’s name and seal near the roof" },
+  cultures: { src: "/campus/cultures.jpg", alt: "Five women in colorful embroidered traditional dress stand behind a table of snacks and crafts" },
+  festivalBooth: { src: "/campus/festival-booth.jpg", alt: "Two women in WUST T-shirts talk with visitors at the university’s booth at an outdoor festival" },
+  craftTable: { src: "/campus/craft-table.jpg", alt: "Students sit along a table painting small clay pots with bright craft paints" },
+  festivalTeam: { src: "/campus/festival-team.jpg", alt: "The WUST team in university T-shirts poses with two visitors in front of the university’s tent at an outdoor festival" },
+  lakeDay: { src: "/campus/lake-day.jpg", alt: "Students, staff and families wave and smile together on the grass beside a lake" },
   // Event photos, in public/events.
   christmas: { src: "/events/christmas.jpg", alt: "A red and gold bauble on a Christmas tree with warm lights behind it" },
   newYear: { src: "/events/new-year.jpg", alt: "Fireworks over the Lincoln Memorial, the Washington Monument and the Capitol" },
@@ -39,7 +49,7 @@ export const images = {
   mbaHd: { src: "/programs/hd/mba.jpg", alt: "Four business people in suits talk around an office table" }, // Cnsh9WwhVCw
   stemMbaHd: { src: "/programs/hd/stem-mba.jpg", alt: "A man presents charts on a large screen to his colleagues" }, // rOvpex8XDeU
   bsitHd: { src: "/programs/hd/bsit.jpg", alt: "A woman and a man work through code on a laptop in a computer room" }, // IgUR1iX0mqM
-  msitHd: { src: "/programs/hd/msit-server-room.jpg", alt: "An IT professional stands with folded arms beside a server room" }, // b6dfPNHa81w
+  msitHd: { src: "/programs/hd/msit-computer-lab.jpg", alt: "Five people work at computers in a bright computer lab" }, // RbC4-8CdbVQ
   mscsHd: { src: "/programs/hd/mscs-shield.jpg", alt: "A person at a laptop that shows a security shield over a world map" }, // AvSFPw5Tp68
   madsaiHd: { src: "/programs/hd/madsai.jpg", alt: "A man works on a small robot in front of screens full of code" }, // mZ-vSMus7zM
   maseHd: { src: "/programs/hd/mase.jpg", alt: "A software engineer reads code on two monitors" }, // 64YrPKiguAE
